@@ -1,0 +1,66 @@
+name: nurtique
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nurtique-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nurtique
+      POSTGRES_PASSWORD: nurtique_dev_pw
+      POSTGRES_DB: nurtique
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    shm_size: 256mb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nurtique -d nurtique"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    command: postgres -c shared_buffers=256MB -c work_mem=16MB -c max_connections=100
+
+  pgbouncer:
+    image: edoburu/pgbouncer:v1.23.1-p3
+    container_name: nurtique-pgbouncer
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_USER: nurtique
+      DB_PASSWORD: nurtique_dev_pw
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: nurtique
+      POOL_MODE: transaction
+      DEFAULT_POOL_SIZE: "20"
+      MAX_CLIENT_CONN: "1000"
+      AUTH_TYPE: scram-sha-256
+    ports:
+      - "127.0.0.1:6432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U nurtique"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: nurtique-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  postgres_data:
+  redis_data:
