@@ -1,0 +1,31 @@
+{
+  "name": "nurtique",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Industrial pump seals + HVAC controls — search-first commerce",
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=22 <25",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "format": "biome format --write .",
+    "lint": "biome lint .",
+    "check": "biome check .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:up": "docker compose -f infra/docker-compose.yml up -d",
+    "db:down": "docker compose -f infra/docker-compose.yml down",
+    "db:logs": "docker compose -f infra/docker-compose.yml logs -f postgres",
+    "db:psql": "docker compose -f infra/docker-compose.yml exec postgres psql -U nurtique -d nurtique",
+    "db:migrate": "dbmate up",
+    "db:rollback": "dbmate rollback",
+    "db:new": "dbmate new",
+    "db:status": "dbmate status",
+    "db:dump": "dbmate dump"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "typescript": "^5.7.0"
+  }
+}

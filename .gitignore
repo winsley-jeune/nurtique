@@ -1,0 +1,49 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build outputs
+dist/
+build/ 
+.next/ 
+.turbo/
+out/
+
+# env / secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+  
+# editor / OS
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+.history/
+
+# test / coverage
+coverage/
+.nyc_output/
+  
+# data we don't commit
+data/
+*.db
+*.db-journal
+*.sqlite 
+*.sqlite-shm
+*.sqlite-wal
+
+# misc
+.cache/
+.tmp/
+*.tsbuildinfo
