@@ -1,0 +1,22 @@
+{
+  "name": "@nurtique/agent",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "import:staging": "tsx scripts/bulk-import-staging.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^25.8.0",
+    "@types/pg": "^8.20.0",
+    "@types/pg-copy-streams": "^1.2.5",
+    "tsx": "^4.22.1"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "pg": "^8.20.0",
+    "pg-copy-streams": "^7.0.0",
+    "xlsx": "^0.18.5"
+  }
+}
